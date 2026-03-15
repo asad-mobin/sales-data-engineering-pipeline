@@ -3,15 +3,14 @@ from pyspark.sql.functions import col
 from pyspark.sql.types import StructType, StructField, IntegerType, DoubleType, StringType
 import json
 import logging
+from config import RAW_DATA_PATH, PARQUET_PATH
 
 logging.basicConfig(
+    filename="logs/transform.log",
     level=logging.INFO,
     format="%(asctime)s | %(levelname)s | %(message)s"
 )
 
-
-INPUT = "data/raw/products.json"
-OUTPUT_PATH = "data/processed/products_parquet"
 
 def transform_data():
     try:
@@ -21,7 +20,7 @@ def transform_data():
 
         logging.info("Reading JSON file..")
 
-        with open(INPUT, "r") as f:
+        with open(RAW_DATA_PATH, "r") as f:
             data = json.load(f)
     
         for item in data:
@@ -59,7 +58,7 @@ def transform_data():
 
         logging.info("Writing data into parquet..")
 
-        transformed_data.write.mode("overwrite").parquet(OUTPUT_PATH)
+        transformed_data.write.mode("overwrite").parquet(PARQUET_PATH)
 
         logging.info("Transformation complete")
     except Exception as e:

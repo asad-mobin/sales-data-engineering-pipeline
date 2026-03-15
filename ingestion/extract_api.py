@@ -2,15 +2,17 @@ import requests
 import json
 import os
 import logging
+from config import RAW_DATA_PATH
+
 
 logging.basicConfig(
+    filename="logs/extract.log",
     level=logging.INFO,
     format="%(asctime)s | %(levelname)s | %(message)s"
 
 
 )
 URL = "https://fakestoreapi.com/products"
-OUTPUT_PATH =  "data/raw/products.json"
 
 def extract():
     logging.info("Starting Extraction..")
@@ -25,7 +27,7 @@ def extract():
 
     os.makedirs("data/raw", exist_ok=True)
 
-    with open(OUTPUT_PATH, "w") as f:
+    with open(RAW_DATA_PATH, "w") as f:
         json.dump(data, f)
 
     logging.info("Extraction Completed")
